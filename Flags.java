@@ -1,13 +1,18 @@
 public class Flags {
 
-    boolean Z; // Zero
-    boolean CY; // Carry
-    boolean S; // Sign
-    boolean P; // Parity
+    boolean Z;
+    boolean CY;
+    boolean S;
+    boolean P;
 
     public void update(int result) {
-        Z = (result & 0xFF) == 0;
-        S = (result & 0x80) != 0;
-        P = Integer.bitCount(result & 0xFF) % 2 == 0;
+        int r = result & 0xFF;
+        Z = (r == 0);
+        S = (r & 0x80) != 0;
+        P = Integer.bitCount(r) % 2 == 0;
+    }
+
+    public String toString() {
+        return "Z=" + Z + " CY=" + CY + " S=" + S + " P=" + P;
     }
 }

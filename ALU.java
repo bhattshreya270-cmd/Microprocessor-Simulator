@@ -6,18 +6,30 @@ public class ALU {
         this.cpu = cpu;
     }
 
-    // 8-bit addition with carry
     public void add(int value) {
 
-        int sum = cpu.reg.A + value;
+        int a = cpu.reg.A & 0xFF;
+        int b = value & 0xFF;
 
-        if (sum > 255) {
-            cpu.carry = true;
-            sum = sum & 0xFF; // keep only 8 bits
-        } else {
-            cpu.carry = false;
-        }
+        int sum = a + b;
 
-        cpu.reg.A = sum;
+        boolean c = (sum > 0xFF);
+        if (cpu.flags != null) cpu.flags.CY = c;
+
+        cpu.reg.A = sum & 0xFF;
+        if (cpu.flags != null) cpu.flags.update(sum);
+    }
+
+    public void sub(int value) {
+        int a = cpu.reg.A & 0xFF;
+        int b = value & 0xFF;
+
+        int result = a - b;
+
+        boolean borrow = (a < b);
+        if (cpu.flags != null) cpu.flags.CY = borrow;
+
+        cpu.reg.A = result & 0xFF;
+        if (cpu.flags != null) cpu.flags.update(result);
     }
 }

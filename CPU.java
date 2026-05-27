@@ -4,7 +4,7 @@ public class CPU {
 
     public Registers reg;
     public Memory memory;
-    public boolean carry = false;
+    public Flags flags;
 
     private List<String> program;
     private Scanner sc;
@@ -15,6 +15,7 @@ public class CPU {
     memory = new Memory();
     program = new ArrayList<>();
     sc = new Scanner(System.in);
+    flags = new Flags();
     alu = new ALU(this);
 }
 
